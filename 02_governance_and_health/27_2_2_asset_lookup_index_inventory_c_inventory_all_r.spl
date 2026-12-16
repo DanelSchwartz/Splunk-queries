@@ -1,8 +1,0 @@
-| union
-  [| rest /servicesNS/-/-/saved/searches splunk_server=local | fields title eai:acl.app search]
-  [| rest /servicesNS/-/-/data/ui/views splunk_server=local | rename eai:data as search | fields title eai:acl.app search]
-| rex field=search max_match=0 "index\s*=\s*\"?(?<idx>[a-zA-Z0-9_\-\*]+)"
-| mvexpand idx
-| where NOT like(idx, "_%")
-| stats count dc(title) as objects values(title) as used_in by idx
-| sort - objects

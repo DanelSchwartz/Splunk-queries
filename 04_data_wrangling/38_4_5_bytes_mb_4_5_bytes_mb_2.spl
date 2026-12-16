@@ -1,7 +1,0 @@
-...
-| makemv delim=";" clean_filename
-| mvexpand clean_filename
-| rex field=clean_filename "(?<file>[^\s]+)\s+(?<size>\d+\.?\d*)\s*(?<unit>[MK]B|B)"
-| eval file_size_bytes=case(unit=="MB", size*1024*1024, unit=="KB", size*1024, unit=="B", size, true(), 0)
-| stats sum(file_size_bytes) as total_bytes values(file) as files by _time sender
-| eval total_MB=round(total_bytes/1024/1024, 2)

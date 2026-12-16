@@ -1,4 +1,0 @@
-index=wineventlog EventCode=4625 Sub_Status=0xC0000064
-| rex field=_raw "Account Name:\s+(?<uacct>[^\r\n]+)"
-| stats count values(Source_Network_Address) as src_ips by uacct host
-| sort - count

@@ -1,6 +1,0 @@
-| rest /services/data/indexes count=0
-| search splunk_server=<indexer_prefix>* title=$index$
-| eval retentionInDays=frozenTimePeriodInSecs/86400, perc=(currentDBSizeMB * 100 / maxTotalDataSizeMB), currentDBSizeGB=currentDBSizeMB/1024, maxTotalDataSizeGB=maxTotalDataSizeMB/1024
-| stats count(splunk_server) as idx_count sum(currentDBSizeGB) as current_gb max(perc) as max_fill_perc max(maxTime) as maxTime min(minTime) as minTime by title retentionInDays maxTotalDataSizeGB
-| eval total_allocated_gb=idx_count*maxTotalDataSizeGB
-| table title retentionInDays total_allocated_gb current_gb max_fill_perc minTime maxTime

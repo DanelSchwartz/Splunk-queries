@@ -1,3 +1,0 @@
-| tstats count as event_count where index="$index$" sourcetype="$sourcetype$" by _time _indextime span=1s
-| eval delay_sec=_indextime - _time
-| timechart sum(event_count) as event_count perc99.9(delay_sec) as p999_delay perc99.9999(delay_sec) as p999999_delay

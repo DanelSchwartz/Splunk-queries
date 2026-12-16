@@ -1,8 +1,0 @@
-...
-| bucket _time span=1m
-| stats values(VALUE) as vals by _time ID_VALUE
-| eval combined_value=mvjoin(vals, ", ")
-| sort 0 ID_VALUE _time
-| streamstats current=f last(combined_value) as prev_combined_value by ID_VALUE
-| where combined_value != prev_combined_value
-| table _time ID_VALUE prev_combined_value combined_value

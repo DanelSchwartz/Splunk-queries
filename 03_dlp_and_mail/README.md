@@ -4,7 +4,7 @@
 
 Performs a left join between mailrelay traffic and forcepoint events to flag emails missing a corresponding Syslog alert.
 
-- File: [`38_3_1_mail_relay_vs_forcepoint_missing_alert_check_3_3.spl`](./38_3_1_mail_relay_vs_forcepoint_missing_alert_check_3_3.spl)
+- File: [`38_3_1_mail_relay_vs_forcepoint_missing_alert_check_3.spl`](./38_3_1_mail_relay_vs_forcepoint_missing_alert_check_3.spl)
 
 ## 3.2 DLP Incident SLA Breach During Business Hours (>2h Untreated) — 3.2 DLP Incident SLA Breach During Business Hours (>2h Untreated)
 

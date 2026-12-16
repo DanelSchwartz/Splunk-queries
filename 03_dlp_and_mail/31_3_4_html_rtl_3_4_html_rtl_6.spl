@@ -1,5 +1,0 @@
-...
-| eval email_to=if(severity=="High", "soc_tier2@example.com", "soc_tier1@example.com")
-| eval row_style=if(alert==1, "background-color:#FADBD8; font-weight:bold;", "")
-| eval html_body="<div dir='rtl' style='font-family:Arial;'><h3>התראת בקרה</h3><p>נמצאו חריגות הדורשות בדיקה.</p></div>"
-| sendresults

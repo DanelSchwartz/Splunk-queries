@@ -1,6 +1,0 @@
-index=crm_audit earliest=-90d
-| stats dc(ID_VALUE) as unique_changes values(ID_VALUE) as changed_values by email
-| where unique_changes > 7
-| lookup id_to_full_name.csv email OUTPUT full_name
-| table email full_name unique_changes changed_values
-| sort - unique_changes

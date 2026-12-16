@@ -1,7 +1,0 @@
-| tstats count values(DNS.record_type) as rr from datamodel=Network_Resolution.DNS by DNS.src DNS.query
-| eval subdomain=mvindex(split('DNS.query', "."), 0)
-| eval label_len=len(subdomain)
-| `ut_shannon(subdomain)`
-| rename ut_shannon as entropy
-| where (entropy>3.5 AND label_len>60) OR mvfind(rr,"TXT")>-1 OR mvfind(rr,"NULL")>-1
-| sort - entropy

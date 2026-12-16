@@ -1,3 +1,0 @@
-index=_audit action=search
-| rex field=_raw "search='(?<search_text>.*), incomplete_bucket_maps="
-| table _time user search_text

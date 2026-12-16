@@ -1,8 +1,0 @@
-index=<your_index> earliest=-2h@h latest=@h
-| eval when=if(_time >= relative_time(now(), "-1h@h"), "now", "then")
-| bin _time span=1h
-| stats count as event by when
-| eval then=if(when=="then", event, null()), now=if(when=="now", event, null())
-| stats first(then) as then first(now) as now
-| eval increase = round((now - then) / then, 2)
-| where increase >= 1.0

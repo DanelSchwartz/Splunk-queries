@@ -1,8 +1,0 @@
-index=mailrelay
-| join type=left message_id
-  [ search index=forcepoint cef_event_signature_id=*
-    | eval alert_status="Received"
-    | fields message_id cef_event_signature_id alert_status ]
-| fillnull value="Alert Syslog not sent to Splunk" alert_status
-| where alert_status="Alert Syslog not sent to Splunk"
-| table _time sender recipient subject message_id alert_status

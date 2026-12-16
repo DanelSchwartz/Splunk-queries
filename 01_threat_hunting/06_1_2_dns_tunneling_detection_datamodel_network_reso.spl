@@ -1,5 +1,0 @@
-| tstats count as queries from datamodel=Network_Resolution.DNS by _time span=30s DNS.src
-| eventstats avg(queries) as avg_q stdev(queries) as std_q by DNS.src
-| eval zscore=if(std_q>0, (queries - avg_q)/std_q, 0)
-| where zscore > 3 AND queries > 50
-| sort - zscore

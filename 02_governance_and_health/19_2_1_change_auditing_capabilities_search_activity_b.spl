@@ -1,3 +1,0 @@
-| rest /services/authentication/users splunk_server=local
-| where mvfind(capabilities, "delete_by_keyword")>=0
-| table title realname roles capabilities

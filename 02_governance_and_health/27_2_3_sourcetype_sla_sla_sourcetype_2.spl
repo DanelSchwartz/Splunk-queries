@@ -1,4 +1,0 @@
-index=_internal source=*license_usage.log type="RolloverSummary"
-| eval GB=round(b/1024/1024/1024, 3)
-| stats sum(GB) as total_GB by idx st
-| sort - total_GB
