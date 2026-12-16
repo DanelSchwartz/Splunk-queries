@@ -1,0 +1,5 @@
+index=_audit sourcetype=audittrail action=search total_run_time=* host=*
+| dedup search_id
+| eval runtime=if(isnum(total_run_time), total_run_time, "null")
+| where runtime!="null"
+| timechart span=15m avg(runtime) as "Average Run Time" by host limit=0

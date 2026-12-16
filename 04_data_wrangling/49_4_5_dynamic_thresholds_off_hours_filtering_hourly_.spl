@@ -1,0 +1,10 @@
+index=<your_index>
+| eval day_of_month=tonumber(strftime(_time, "%d"))
+| eval when=if(_time >= relative_time(now(), "-1h@h") AND _time <= now(), "now", "then")
+| bin _time span=1h
+| stats count as event by _time, when, day_of_month
+| eval now_events=if(when=="now", event, null())
+| stats sum(now_events) as now by day_of_month
+| eval threshold=if(day_of_month >= 10 AND day_of_month <= 15, 700, 300)
+| where now >= threshold
+| table day_of_month, now, threshold

@@ -1,0 +1,12 @@
+| dbinspect index=*
+| stats min(startEpoch) as startEpoch max(endEpoch) as endEpoch sum(*Count) AS *Count sum(sizeOnDiskMB) as sizeOnDiskMB by index splunk_server
+| foreach *Epoch [ eval <<FIELD>>_HR=strftime(<<FIELD>>,"%F %T") ]
+| sort 0 startEpoch
+| join index
+  [| rest splunk_server=local /servicesNS/-/-/data/indexes
+   | eval frozenDays=round(frozenTimePeriodInSecs/86400,0), frozenWeeks=round(frozenDays/7,2), frozenMonth=round(frozenDays/30,2), frozenYears=round(frozenDays/365,2)
+   | rename title AS index]
+| eval rangeInYears = (endEpoch - startEpoch) / 31556952
+| where rangeInYears < frozenYears
+| eval alertMessage = "Alert: Range is smaller than FrozenYears"
+| table index startEpoch_HR endEpoch_HR frozenYears rangeInYears alertMessage sizeOnDiskMB maxTotalData*

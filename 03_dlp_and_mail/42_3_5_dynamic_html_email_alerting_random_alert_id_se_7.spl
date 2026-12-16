@@ -1,0 +1,6 @@
+...
+| eval alert_id=substr(tostring(round(random() * 899999) + 100000), 1, 6)
+| eval email_to=if(severity=="High", "soc_tier2@example.com", "soc_tier1@example.com")
+| eval row_style=if(alert==1, "background-color:#FADBD8; font-weight:bold;", "")
+| eval html_body="<div style='font-family:Arial;'><h3>Control Alert</h3><p>Anomalies detected requiring investigation.</p></div>"
+| sendresults

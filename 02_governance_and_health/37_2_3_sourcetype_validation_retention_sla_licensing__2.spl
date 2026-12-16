@@ -1,0 +1,5 @@
+index=_internal source=*license_usage.log h="$h$"
+| eval GB=b/1024/1024/1024
+| stats sum(GB) as volume_in_GB by idx s st
+| sort - volume_in_GB
+| rename idx AS index s AS source st AS sourcetype

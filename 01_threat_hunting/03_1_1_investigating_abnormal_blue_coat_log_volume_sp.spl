@@ -1,0 +1,4 @@
+index=security sourcetype=bluecoat:*
+| eval lag=_indextime - _time
+| eval has_user=if(isnotnull(user),1,0), has_host=if(isnotnull(cs_host),1,0), has_uri=if(isnotnull(cs_uri_path),1,0)
+| timechart span=30m avg(lag) as avg_lag p95(lag) as p95_lag avg(has_user) as user_fill avg(has_host) as host_fill avg(has_uri) as uri_fill

@@ -1,76 +1,118 @@
-# 2. ממשל, בקרה, REST API ובריאות פלטפורמה
+# 2. Governance, Audit, REST API & Platform Health
 
-## 2.1 ביקורת שינויים, הרשאות ופענוח _audit — א. ניטור עריכות ב-Dashboards ובהתראות
+## 2.1 Change Auditing, Capabilities & Search Activity — A. Audit Dashboard and Alert Edits
 
-עוקב אחר כל פעולת עריכה מאושרת ומסווג בין שינוי התראה/חיפוש שמור לבין שינוי דשבורד.
+Tracks all granted edit operations in _audit and classifies them into Saved Searches/Alerts vs. Dashboards.
 
-- הקובץ: [`15_2_1_audit_dashboards.spl`](./15_2_1_audit_dashboards.spl)
+- File: [`18_2_1_change_auditing_capabilities_search_activity_a.spl`](./18_2_1_change_auditing_capabilities_search_activity_a.spl)
 
-## 2.1 ביקורת שינויים, הרשאות ופענוח _audit — ב. ניטור בעלי הרשאת | delete ושימוש בפועל בפקודה
+## 2.1 Change Auditing, Capabilities & Search Activity — B. Monitor | delete Capability and Ad-Hoc Execution
 
-שאילתה כפולה לאיתור משתמשים בעלי יכולת מחיקה וניטור הרצות בפועל של הפקודה בסביבה.
+Identifies users holding the delete_by_keyword capability and audits actual | delete command executions.
 
-- הקובץ: [`16_2_1_audit_delete.spl`](./16_2_1_audit_delete.spl)
+- File: [`19_2_1_change_auditing_capabilities_search_activity_b.spl`](./19_2_1_change_auditing_capabilities_search_activity_b.spl)
 
-## 2.1 ביקורת שינויים, הרשאות ופענוח _audit — ב. ניטור בעלי הרשאת | delete ושימוש בפועל בפקודה
+## 2.1 Change Auditing, Capabilities & Search Activity — B. Monitor | delete Capability and Ad-Hoc Execution
 
-שאילתה כפולה לאיתור משתמשים בעלי יכולת מחיקה וניטור הרצות בפועל של הפקודה בסביבה.
+Identifies users holding the delete_by_keyword capability and audits actual | delete command executions.
 
-- הקובץ: [`17_2_1_audit_delete_2.spl`](./17_2_1_audit_delete_2.spl)
+- File: [`20_2_1_change_auditing_capabilities_search_activity_b_2.spl`](./20_2_1_change_auditing_capabilities_search_activity_b_2.spl)
 
-## 2.1 ביקורת שינויים, הרשאות ופענוח _audit — ג. חילוץ מלא של מחרוזת search= מקוננת מתוך _audit
+## 2.1 Change Auditing, Capabilities & Search Activity — C. Extract Full Nested search= String from _audit
 
-משתמש בהתאמה חמדנית (.*) עד סמן הסיום הקבוע , incomplete_bucket_maps= כדי למנוע קטיעה כאשר השאילתה מכילה search= פנימי.
+Uses a greedy match (.*) anchored by , incomplete_bucket_maps= to prevent premature truncation when the audited SPL contains nested search= clauses.
 
-- הקובץ: [`18_2_1_audit_search_audit.spl`](./18_2_1_audit_search_audit.spl)
+- File: [`21_2_1_change_auditing_capabilities_search_activity_c.spl`](./21_2_1_change_auditing_capabilities_search_activity_c.spl)
 
-## 2.2 מיפוי נכסים, Lookups ואינדקסים — א. איתור כל ההתראות והדשבורדים המפנים ל-Lookup ספציפי
+## 2.1 Change Auditing, Capabilities & Search Activity — D. Search History Audit (User, Index, Sourcetype & Latest Run)
 
-סורק את כל החיפושים השמורים והדשבורדים כדי לאתר תלות בקובץ CSV מסוים לפני עדכון או מחיקה.
+Lists who ran which search, the target index and sourcetype, and when it was last executed.
 
-- הקובץ: [`19_2_2_lookups_lookup.spl`](./19_2_2_lookups_lookup.spl)
+- File: [`22_2_1_change_auditing_capabilities_search_activity_d.spl`](./22_2_1_change_auditing_capabilities_search_activity_d.spl)
 
-## 2.2 מיפוי נכסים, Lookups ואינדקסים — ב. מיפוי Lookup-ים בקריאה מול כתיבה מתוך חיפושים שמורים
+## 2.1 Change Auditing, Capabilities & Search Activity — E. Average Search Duration by Host (timechart) & Detailed User Activity
 
-מסווג כל שימוש ב-Lookup לפי פעולת קריאה (lookup / inputlookup) או כתיבה (outputlookup).
+Tracks 15-minute average search runtimes per host and classifies user searches as scheduled, summary, or ad-hoc.
 
-- הקובץ: [`20_2_2_lookups_lookup.spl`](./20_2_2_lookups_lookup.spl)
+- File: [`23_2_1_change_auditing_capabilities_search_activity_e.spl`](./23_2_1_change_auditing_capabilities_search_activity_e.spl)
 
-## 2.2 מיפוי נכסים, Lookups ואינדקסים — ג. מיפוי כלל האינדקסים שבשימוש (והיקף השימוש באפליקציה)
+## 2.1 Change Auditing, Capabilities & Search Activity — E. Average Search Duration by Host (timechart) & Detailed User Activity
 
-מאתר את כל האינדקסים המופיעים בהתראות, בדשבורדים ובחיפושים שמורים (ללא אינדקסים פנימיים _*).
+Tracks 15-minute average search runtimes per host and classifies user searches as scheduled, summary, or ad-hoc.
 
-- הקובץ: [`21_2_2_lookups.spl`](./21_2_2_lookups.spl)
+- File: [`24_2_1_change_auditing_capabilities_search_activity_e_2.spl`](./24_2_1_change_auditing_capabilities_search_activity_e_2.spl)
 
-## 2.3 ולידציית Sourcetype, ביצועים, SLA ורישוי — א. דוח מצב אינדקס: Retention, נפח נוכחי ואחוז תפוסה (rest /services/data/indexes)
-- הקובץ: [`22_2_3_sourcetype_sla_retention_rest_services_data_in.spl`](./22_2_3_sourcetype_sla_retention_rest_services_data_in.spl)
+## 2.2 Asset, Lookup & Index Inventory — A. Find All References to a Specific CSV Lookup
 
-## 2.3 ולידציית Sourcetype, ביצועים, SLA ורישוי — ב. בדיקת עיכוב אינדוקס וקטיעת אירועים (Dashboard 004)
+Searches all saved searches, alerts, and dashboards to map dependencies on a target CSV lookup before modifying or removing it.
 
-מציג את אחוזון העיכוב (perc99.9) ומאתר את אורך האירוע המקסימלי (len(_raw)) לבדיקת קרבה למגבלת TRUNCATE.
+- File: [`25_2_2_asset_lookup_index_inventory_a_find_all_refere.spl`](./25_2_2_asset_lookup_index_inventory_a_find_all_refere.spl)
 
-- הקובץ: [`23_2_3_sourcetype_sla_dashboard_004.spl`](./23_2_3_sourcetype_sla_dashboard_004.spl)
+## 2.2 Asset, Lookup & Index Inventory — B. Classify Saved Search Lookup Usage (Read vs. Write)
 
-## 2.3 ולידציית Sourcetype, ביצועים, SLA ורישוי — ב. בדיקת עיכוב אינדוקס וקטיעת אירועים (Dashboard 004)
+Inventories all lookups referenced by saved searches and distinguishes read operations (lookup/inputlookup) from write operations (outputlookup).
 
-מציג את אחוזון העיכוב (perc99.9) ומאתר את אורך האירוע המקסימלי (len(_raw)) לבדיקת קרבה למגבלת TRUNCATE.
+- File: [`26_2_2_asset_lookup_index_inventory_b_classify_saved_.spl`](./26_2_2_asset_lookup_index_inventory_b_classify_saved_.spl)
 
-- הקובץ: [`24_2_3_sourcetype_sla_dashboard_004_2.spl`](./24_2_3_sourcetype_sla_dashboard_004_2.spl)
+## 2.2 Asset, Lookup & Index Inventory — C. Inventory All Referenced Indexes Across Knowledge Objects
 
-## 2.3 ולידציית Sourcetype, ביצועים, SLA ורישוי — ג. סיכום כיסוי שדות וסוגי נתונים (fieldsummary)
+Extracts all non-internal (_*) indexes referenced in saved searches, alerts, and dashboards.
 
-מנתח עד 100,000 אירועים ומחזיר אחוז כיסוי (coverage) וסיווג לסוג נתונים (Number / String) לכל שדה.
+- File: [`27_2_2_asset_lookup_index_inventory_c_inventory_all_r.spl`](./27_2_2_asset_lookup_index_inventory_c_inventory_all_r.spl)
 
-- הקובץ: [`25_2_3_sourcetype_sla_fieldsummary.spl`](./25_2_3_sourcetype_sla_fieldsummary.spl)
+## 2.3 Sourcetype Validation, Retention, SLA & Licensing — A. Index Health Report: Retention, Size & Fill Percentage (rest /services/data/indexes)
+- File: [`28_2_3_sourcetype_validation_retention_sla_licensing_.spl`](./28_2_3_sourcetype_validation_retention_sla_licensing_.spl)
 
-## 2.3 ולידציית Sourcetype, ביצועים, SLA ורישוי — ד. התראת SLA על Sourcetype שהפסיק לדווח + ניטור רישוי יומי
+## 2.3 Sourcetype Validation, Retention, SLA & Licensing — B. dbinspect Retention Verification (Alert When Actual Range < frozenYears)
 
-משווה את זמן האירוע האחרון ב-tstats מול סף הדיווח המוגדר בקובץ SLA.
+Joins dbinspect earliest/latest bucket timestamps with indexes.conf REST metadata to flag indexes whose actual data span is shorter than their configured retention.
 
-- הקובץ: [`26_2_3_sourcetype_sla_sla_sourcetype.spl`](./26_2_3_sourcetype_sla_sla_sourcetype.spl)
+- File: [`29_2_3_sourcetype_validation_retention_sla_licensing_.spl`](./29_2_3_sourcetype_validation_retention_sla_licensing_.spl)
 
-## 2.3 ולידציית Sourcetype, ביצועים, SLA ורישוי — ד. התראת SLA על Sourcetype שהפסיק לדווח + ניטור רישוי יומי
+## 2.3 Sourcetype Validation, Retention, SLA & Licensing — C. Indexing Delay & Event Truncation Assessment (Dashboard 004)
 
-משווה את זמן האירוע האחרון ב-tstats מול סף הדיווח המוגדר בקובץ SLA.
+Tracks perc99.9 indexing delay and inspects maximum raw event size (len(_raw)) to spot events approaching TRUNCATE limits.
 
-- הקובץ: [`27_2_3_sourcetype_sla_sla_sourcetype_2.spl`](./27_2_3_sourcetype_sla_sla_sourcetype_2.spl)
+- File: [`30_2_3_sourcetype_validation_retention_sla_licensing_.spl`](./30_2_3_sourcetype_validation_retention_sla_licensing_.spl)
+
+## 2.3 Sourcetype Validation, Retention, SLA & Licensing — C. Indexing Delay & Event Truncation Assessment (Dashboard 004)
+
+Tracks perc99.9 indexing delay and inspects maximum raw event size (len(_raw)) to spot events approaching TRUNCATE limits.
+
+- File: [`31_2_3_sourcetype_validation_retention_sla_licensing__2.spl`](./31_2_3_sourcetype_validation_retention_sla_licensing__2.spl)
+
+## 2.3 Sourcetype Validation, Retention, SLA & Licensing — D. Field Coverage Summary & Data Type Profiling (fieldsummary)
+
+Profiles up to 100,000 events, returning field coverage percentage and inferred data type (Number vs. String).
+
+- File: [`32_2_3_sourcetype_validation_retention_sla_licensing_.spl`](./32_2_3_sourcetype_validation_retention_sla_licensing_.spl)
+
+## 2.3 Sourcetype Validation, Retention, SLA & Licensing — E. 14-Day vs. Prior 14-Day Sourcetype Volume Drop Detection
+
+Compares daily median event counts from the last 14 days against the preceding 14-day baseline to detect silently failing sourcetypes.
+
+- File: [`33_2_3_sourcetype_validation_retention_sla_licensing_.spl`](./33_2_3_sourcetype_validation_retention_sla_licensing_.spl)
+
+## 2.3 Sourcetype Validation, Retention, SLA & Licensing — F. Missing/Stale Sourcetype SLA Alert & Daily Data Loss Timechart
+
+Compares each sourcetype's latest event timestamp against its expected reporting SLA lookup, and charts daily volume per sourcetype.
+
+- File: [`34_2_3_sourcetype_validation_retention_sla_licensing_.spl`](./34_2_3_sourcetype_validation_retention_sla_licensing_.spl)
+
+## 2.3 Sourcetype Validation, Retention, SLA & Licensing — F. Missing/Stale Sourcetype SLA Alert & Daily Data Loss Timechart
+
+Compares each sourcetype's latest event timestamp against its expected reporting SLA lookup, and charts daily volume per sourcetype.
+
+- File: [`35_2_3_sourcetype_validation_retention_sla_licensing__2.spl`](./35_2_3_sourcetype_validation_retention_sla_licensing__2.spl)
+
+## 2.3 Sourcetype Validation, Retention, SLA & Licensing — G. Indexer & Forwarder License Usage Breakdown (license_usage.log)
+
+Tracks 7-day daily GB indexed per indexer and 24-hour GB volume per forwarder (h) and source/sourcetype (idx, s, st).
+
+- File: [`36_2_3_sourcetype_validation_retention_sla_licensing_.spl`](./36_2_3_sourcetype_validation_retention_sla_licensing_.spl)
+
+## 2.3 Sourcetype Validation, Retention, SLA & Licensing — G. Indexer & Forwarder License Usage Breakdown (license_usage.log)
+
+Tracks 7-day daily GB indexed per indexer and 24-hour GB volume per forwarder (h) and source/sourcetype (idx, s, st).
+
+- File: [`37_2_3_sourcetype_validation_retention_sla_licensing__2.spl`](./37_2_3_sourcetype_validation_retention_sla_licensing__2.spl)

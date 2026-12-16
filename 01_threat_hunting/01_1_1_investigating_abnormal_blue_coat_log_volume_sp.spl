@@ -1,0 +1,5 @@
+| tstats count where index=security sourcetype=bluecoat:* by index sourcetype host source _time span=1d
+| eventstats median(count) as median_7d p95(count) as p95_7d by index sourcetype host source
+| eval ratio_to_median = round(count / median_7d, 2)
+| where ratio_to_median > 3 OR count > p95_7d
+| sort - count

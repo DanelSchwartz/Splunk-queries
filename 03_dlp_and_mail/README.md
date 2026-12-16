@@ -1,25 +1,31 @@
-# 3. DLP, מערכות דואר והתראות דינמיות
+# 3. DLP, Mail Relay & Dynamic Alerting
 
-## 3.1 הצלבת Mail Relay מול Forcepoint לאיתור התראות חסרות — 3.1 הצלבת Mail Relay מול Forcepoint לאיתור התראות חסרות
+## 3.1 Mail Relay vs. Forcepoint Missing Alert Check — 3.1 Mail Relay vs. Forcepoint Missing Alert Check
 
-מבצע left join בין תנועות המייל ב-mailrelay לבין אירועי forcepoint ומסמן מקרים שבהם לא התקבל Syslog Alert.
+Performs a left join between mailrelay traffic and forcepoint events to flag emails missing a corresponding Syslog alert.
 
-- הקובץ: [`28_3_1_mail_relay_forcepoint_3_1_mail_relay_forcepoin_3.spl`](./28_3_1_mail_relay_forcepoint_3_1_mail_relay_forcepoin_3.spl)
+- File: [`38_3_1_mail_relay_vs_forcepoint_missing_alert_check_3_3.spl`](./38_3_1_mail_relay_vs_forcepoint_missing_alert_check_3_3.spl)
 
-## 3.2 זיהוי חריגות SLA בטיפול באירועי DLP (> שעתיים בשעות העבודה) — 3.2 זיהוי חריגות SLA בטיפול באירועי DLP (> שעתיים בשעות העבודה)
+## 3.2 DLP Incident SLA Breach During Business Hours (>2h Untreated) — 3.2 DLP Incident SLA Breach During Business Hours (>2h Untreated)
 
-מצליב התראות שחרור ב-exchange מול לוגי טיפול ב-point והחרגות ב-glass, ומסנן אירועים מעל שעתיים בימים א'–ה' בין 08:00 ל-18:00.
+Correlates release alerts in exchange with remediation logs in point and exclusions in glass, flagging untreated incidents older than 2 hours during Sun–Thu 08:00–18:00.
 
-- הקובץ: [`29_3_2_sla_dlp_3_2_sla_dlp_4.spl`](./29_3_2_sla_dlp_3_2_sla_dlp_4.spl)
+- File: [`39_3_2_dlp_incident_sla_breach_during_business_hours__4.spl`](./39_3_2_dlp_incident_sla_breach_during_business_hours__4.spl)
 
-## 3.3 מעקב שולחים ונמענים ברשימה שחורה משבוע לשבוע — 3.3 מעקב שולחים ונמענים ברשימה שחורה משבוע לשבוע
+## 3.3 SOAR/Phantom Security Alert Volume & Resolution Time — 3.3 SOAR/Phantom Security Alert Volume & Resolution Time
 
-מאתר נמענים חיצוניים החוזרים להופיע מרשימה שחורה בין שבועות עוקבים באמצעות streamstats.
+Deduplicates Phantom alerts by id, computes resolution duration in minutes (TimeDiffInMinute), and aggregates total alerts by rule name.
 
-- הקובץ: [`30_3_3_3_3_5.spl`](./30_3_3_3_3_5.spl)
+- File: [`40_3_3_soar_phantom_security_alert_volume_resolution__5.spl`](./40_3_3_soar_phantom_security_alert_volume_resolution__5.spl)
 
-## 3.4 שליחת התראות HTML מעוצבות בעברית (RTL) וניתוב דינמי — 3.4 שליחת התראות HTML מעוצבות בעברית (RTL) וניתוב דינמי
+## 3.4 Week-over-Week Recurring Blacklisted Recipients — 3.4 Week-over-Week Recurring Blacklisted Recipients
 
-בונה גוף מייל RTL בעברית עם הדגשת תאים מותנית (alert) וניתוב דינמי לפי שדה נמען באמצעות sendresults.
+Detects external recipients matching Blacklist.csv across consecutive weeks using streamstats.
 
-- הקובץ: [`31_3_4_html_rtl_3_4_html_rtl_6.spl`](./31_3_4_html_rtl_3_4_html_rtl_6.spl)
+- File: [`41_3_4_week_over_week_recurring_blacklisted_recipient_6.spl`](./41_3_4_week_over_week_recurring_blacklisted_recipient_6.spl)
+
+## 3.5 Dynamic HTML Email Alerting & Random Alert ID (sendresults) — 3.5 Dynamic HTML Email Alerting & Random Alert ID (sendresults)
+
+Builds a styled HTML alert body with conditional row highlighting (alert), dynamic recipient routing, and a generated 6-digit alert_id.
+
+- File: [`42_3_5_dynamic_html_email_alerting_random_alert_id_se_7.spl`](./42_3_5_dynamic_html_email_alerting_random_alert_id_se_7.spl)

@@ -1,0 +1,2 @@
+| tstats prestats=t count where index=$eachindex$ by _time sourcetype span=1d
+| timechart count by sourcetype

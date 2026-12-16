@@ -1,0 +1,5 @@
+index=<your_index> (activity="* login failed" OR activity="Logged in")
+| eval isSuccess=if(activity="Logged in", 1, 0)
+| streamstats window=6 current=true count(eval(isSuccess=0)) as fail_count count(eval(isSuccess=1)) as success_count by user_ip user_name
+| where success_count=1 AND fail_count=5
+| table _time user_ip user_name activity

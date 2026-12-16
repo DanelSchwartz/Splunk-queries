@@ -1,0 +1,9 @@
+| union
+  [| rest /servicesNS/-/-/saved/searches splunk_server=local
+   | eval type="Saved Search / Alert", definition=coalesce(qualifiedSearch, search)
+   | search definition="*TARGET_LOOKUP.csv*" OR action.lookup.filename="*TARGET_LOOKUP.csv*"
+   | table title eai:acl.app type definition]
+  [| rest /servicesNS/-/-/data/ui/views splunk_server=local
+   | eval type="Dashboard", definition='eai:data'
+   | search definition="*TARGET_LOOKUP.csv*"
+   | table title eai:acl.app type]

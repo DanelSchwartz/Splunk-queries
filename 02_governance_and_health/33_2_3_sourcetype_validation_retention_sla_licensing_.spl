@@ -1,0 +1,12 @@
+| tstats count where index=* by _time, index, sourcetype span=24h
+| eval period=if(_time >= relative_time(now(), "-14d@d"), "last14", if(_time >= relative_time(now(), "-28d@d") AND _time < relative_time(now(), "-14d@d"), "base14", null()))
+| where isnotnull(period)
+| stats median(count) as median_count by index, sourcetype, period
+| eval base14d_avg_count=if(period=="base14", median_count, null()), last14_avg_count=if(period=="last14", median_count, null())
+| stats values(base14d_avg_count) as base14d_avg_count, values(last14_avg_count) as last14_avg_count by index, sourcetype
+| eval percent_decrease=if(isnotnull(last14_avg_count) AND isnotnull(base14d_avg_count), round((last14_avg_count/base14d_avg_count)*100, 2), null())
+| eval absolute_decrease=if(isnotnull(last14_avg_count) AND isnotnull(base14d_avg_count), base14d_avg_count - last14_avg_count, null())
+| where (percent_decrease <= 45 AND base14d_avg_count > 100) OR absolute_decrease > 100
+| eval percent_decrease=percent_decrease . "%"
+| sort + percent_decrease
+| table index, sourcetype, last14_avg_count, base14d_avg_count, percent_decrease, absolute_decrease

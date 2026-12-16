@@ -1,0 +1,8 @@
+index=phantom
+| dedup id
+| stats earliest(_time) as TimeCreated latest(_time) as TimeClosed by id, name, owner_name
+| eval TimeDiffInMinute=round((TimeClosed-TimeCreated)/60, 2)
+| eval TimeCreated=strftime(TimeCreated, "%d/%m/%y %H:%M:%S"), TimeClosed=strftime(TimeClosed, "%d/%m/%y %H:%M:%S")
+| stats dc(id) as TotalAlerts avg(TimeDiffInMinute) as AvgResolutionMin by name
+| addcoltotals label="Total Alerts" labelfield="name" TotalAlerts
+| sort - TotalAlerts

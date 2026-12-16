@@ -1,0 +1,3 @@
+...
+| rex field=name max_match=0 "(?<char_tok>(?:&#[^;]+;|.))"
+| eval name_decoded=mvjoin(mvmap(char_tok, if(match(char_tok, "^&#"), printf("%c", if(match(char_tok, "^&#x"), tonumber(replace(char_tok, "[&#x;]", ""), 16), tonumber(replace(char_tok, "[&#;]", ""), 10))), char_tok)), "")

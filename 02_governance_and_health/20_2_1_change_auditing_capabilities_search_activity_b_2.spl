@@ -1,0 +1,1 @@
+| tstats count values(Search_Activity.user) as users values(Search_Activity.search) as searches from datamodel=Splunk_Audit.Search_Activity where Search_Activity.search="*| delete*" by _time Search_Activity.search_id

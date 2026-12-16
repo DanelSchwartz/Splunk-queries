@@ -1,0 +1,3 @@
+index=wineventlog (EventCode=1149 OR (EventCode=4624 Logon_Type IN (7, 10)) OR (EventCode=5140 Share_Name IN ("*C$", "*D$", "*E$", "*F$", "*U$", "*Admin$")))
+| stats dc(EventCode) as event_types values(EventCode) as codes values(Share_Name) as shares values(Source_Network_Address) as src_ips by Account_Name Logon_ID
+| where event_types > 1

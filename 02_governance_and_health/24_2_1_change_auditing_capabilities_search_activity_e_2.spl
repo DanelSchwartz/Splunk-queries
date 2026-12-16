@@ -1,0 +1,8 @@
+index=_* search=* user=* user!=- user!=splunk-system-user
+| rex field=search max_match=0 "index\s*=[\s\"]*(?<idx1>.*?)[\|\s\"\)]"
+| rex field=search max_match=0 "[\+\(|\+]index\%3D(?<idx2>.*?)[\+|\)\+]"
+| eval idx=coalesce(idx1, idx2, "NONE")
+| eval frequency=if(source="/opt/splunk/var/log/splunk/splunkd_access.log", "scheduled", "ad-hoc")
+| eval type=if(frequency="ad-hoc", "ad-hoc", if(match(search, "summary*"), "summary", "scheduled"))
+| bin _time span=1h
+| stats count as count by _time idx user frequency type search

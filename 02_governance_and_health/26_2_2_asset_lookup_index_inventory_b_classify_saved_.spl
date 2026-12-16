@@ -1,0 +1,5 @@
+| rest /servicesNS/-/-/saved/searches splunk_server=local
+| rex field=search max_match=0 "(?<op>inputlookup|outputlookup|lookup)\s+(?<lookup_file>[^\s\|]+)"
+| mvexpand lookup_file
+| eval access_mode=if(match(search, "outputlookup\s+".lookup_file), "write", "read")
+| table title eai:acl.app lookup_file access_mode

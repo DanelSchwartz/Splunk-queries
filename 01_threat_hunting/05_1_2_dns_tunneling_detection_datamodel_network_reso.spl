@@ -1,0 +1,2 @@
+| tstats count from datamodel=Network_Resolution.DNS where len(DNS.query)>100 by DNS.src DNS.query
+| sort - count

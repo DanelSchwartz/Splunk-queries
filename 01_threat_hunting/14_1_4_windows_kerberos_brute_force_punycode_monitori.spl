@@ -1,0 +1,13 @@
+source="wineventlog:security" user!="DWM-*" user!="UMFD-*" user!=SYSTEM user!="LOCAL SERVICE" user!="NETWORK SERVICE" user!="*$" user!="ANONYMOUS LOGON" user!="IUSR"
+| eval Trigger=case(
+    EventCode IN (516,517,612,623,806,807,1101,1102,4612,4621,4694,4695,4715,4719,4817,4885,4902,4906,4907,4912), "Audit Logs Modified",
+    EventCode IN (642,646,685,4738,4742,4781), "Account Modification",
+    EventCode IN (627,628,4723,4724), "Passwords Changed",
+    EventCode IN (528,540,4624), "Successful Logons",
+    EventCode IN (4625,529,530,531,532,533,534,535,536,537,539), "Failed Logons",
+    EventCode IN (576,577,578,4672,4673,4674), "Escalation of Privileges"
+)
+| where isnotnull(Trigger)
+| stats earliest(_time) as Initial_Occurrence latest(_time) as Latest_Occurrence values(user) as Users values(host) as Hosts count sparkline by Trigger
+| sort - count
+| convert ctime(Initial_Occurrence) ctime(Latest_Occurrence)

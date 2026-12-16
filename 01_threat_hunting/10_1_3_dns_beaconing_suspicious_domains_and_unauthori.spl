@@ -1,0 +1,2 @@
+| tstats count from datamodel=Network_Resolution.DNS where NOT [| inputlookup authorized_dns.csv | fields dest | rename dest as DNS.dest] by DNS.src DNS.dest
+| sort - count
