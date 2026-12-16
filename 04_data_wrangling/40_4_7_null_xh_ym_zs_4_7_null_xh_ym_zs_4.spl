@@ -1,0 +1,4 @@
+...
+| eval Contact_Phone = coalesce(nullif(trim(Phone), "null"), Mobile_Phone)
+| eval delay_sec = _indextime - _time
+| eval delay_formatted = floor(delay_sec/3600)."h ".floor((delay_sec%3600)/60)."m ".floor(delay_sec%60)."s"

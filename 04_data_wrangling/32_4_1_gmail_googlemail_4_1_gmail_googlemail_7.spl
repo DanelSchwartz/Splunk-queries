@@ -1,0 +1,13 @@
+index=outgoing_mails
+| rename recipient AS raw_rcpt
+| eval rcpt_tmp = replace(lower(raw_rcpt), "\+[^@]+", "")
+| eval rcpt_tmp = replace(rcpt_tmp, "@googlemail\.com$", "@gmail.com")
+| eval norm_rcpt = if(match(rcpt_tmp, "@gmail\.com$"), replace(rcpt_tmp, "\.", ""), rcpt_tmp)
+| join type=inner norm_rcpt
+  [ search index=watched_emails
+    | eval email_tmp = replace(lower(email), "\+[^@]+", "")
+    | eval email_tmp = replace(email_tmp, "@googlemail\.com$", "@gmail.com")
+    | eval norm_rcpt = if(match(email_tmp, "@gmail\.com$"), replace(email_tmp, "\.", ""), email_tmp)
+    | dedup norm_rcpt
+    | fields norm_rcpt ]
+| table _time sender raw_rcpt norm_rcpt

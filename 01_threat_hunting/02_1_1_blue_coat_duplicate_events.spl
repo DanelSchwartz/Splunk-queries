@@ -1,0 +1,6 @@
+index=security sourcetype=bluecoat:*
+| bucket _time span=10m
+| eval rawhash=md5(_raw)
+| stats count dc(host) as dchosts dc(source) as dcsources values(host) as hosts values(source) as sources by _time rawhash
+| where count>1 OR dchosts>1 OR dcsources>1
+| sort - count

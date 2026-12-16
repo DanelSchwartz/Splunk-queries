@@ -1,0 +1,7 @@
+index=bluecoat sourcetype=bluecoat:proxysg
+| stats count by src_ip
+| where like(src_ip, "10.%") OR like(src_ip, "192.168.%") OR like(src_ip, "172.%")
+| eval subnet_24=mvindex(split(src_ip, "."), 0) . "." . mvindex(split(src_ip, "."), 1) . "." . mvindex(split(src_ip, "."), 2) . ".0"
+| eval subnet_16=mvindex(split(src_ip, "."), 0) . "." . mvindex(split(src_ip, "."), 1) . ".0.0"
+| stats dc(src_ip) as unique_ips values(subnet_24) as subnets_24 by subnet_16
+| sort - unique_ips

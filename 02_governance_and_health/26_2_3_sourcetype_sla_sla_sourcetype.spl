@@ -1,0 +1,6 @@
+| tstats latest(_time) as last_seen where index=* by sourcetype
+| lookup sourcetypes_reporting_intervals.csv sourcetype OUTPUT max_delay_minutes
+| eval delay_minutes=round((now() - last_seen)/60, 1)
+| where delay_minutes > max_delay_minutes
+| eval last_seen_str=strftime(last_seen, "%Y-%m-%d %H:%M:%S")
+| table sourcetype last_seen_str delay_minutes max_delay_minutes

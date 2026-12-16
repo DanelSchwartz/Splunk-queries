@@ -1,0 +1,3 @@
+index=wineventlog ((EventCode=4768 Ticket_Encryption_Type IN ("0x17","0x18","0x12")) OR (EventCode=4769 Service_Name=krbtgt Ticket_Options IN ("0x40810000","0x60810010")) OR EventCode=4672 OR (EventCode=4624 Logon_Type IN ("3","10")))
+| stats dc(EventCode) as distinct_events values(EventCode) as event_codes values(Ticket_Encryption_Type) as enc_types values(Ticket_Options) as opts by Account_Name
+| where distinct_events >= 2

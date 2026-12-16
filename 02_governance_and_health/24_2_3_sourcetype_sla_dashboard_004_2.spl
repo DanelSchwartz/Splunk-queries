@@ -1,0 +1,5 @@
+index="$index$" sourcetype="$sourcetype$"
+| eval raw_size=len(_raw)
+| stats count as event_count first(_raw) as sample by index sourcetype host raw_size
+| eventstats max(raw_size) as max_raw_size
+| sort - raw_size

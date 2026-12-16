@@ -1,0 +1,4 @@
+...
+| rex field=msg "&#(?<code>\d+);"
+| lookup unicode_lookup.csv code OUTPUT char
+| eval msg_cleaned = replace(msg, "&#".code.";", char)

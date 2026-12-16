@@ -1,0 +1,8 @@
+| multisearch
+  [ search index=patch_management quarter=Q1 | eval Q1=status ]
+  [ search index=patch_management quarter=Q2 | eval Q2=status ]
+  [ search index=patch_management quarter=Q3 | eval Q3=status ]
+  [ search index=patch_management quarter=Q4 | eval Q4=status ]
+| stats max(Q1) as Q1 max(Q2) as Q2 max(Q3) as Q3 max(Q4) as Q4 by host
+| inputlookup append=t Servers_Updated.csv
+| stats values(Q1) as Q1 values(Q2) as Q2 values(Q3) as Q3 values(Q4) as Q4 by host

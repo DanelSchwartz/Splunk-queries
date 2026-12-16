@@ -1,0 +1,5 @@
+index=email
+| eval domain=lower(recipient)
+| eval domain=replace(domain, "^.*@", "")
+| where match(domain, "^xn--")
+| table _time recipient domain

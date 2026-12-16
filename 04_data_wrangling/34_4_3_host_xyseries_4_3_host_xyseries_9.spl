@@ -1,0 +1,5 @@
+index=metrics
+| bucket _time span=1d
+| stats latest(some_metric) as value by _time host
+| eval _time=strftime(_time, "%d/%m")
+| xyseries _time host value

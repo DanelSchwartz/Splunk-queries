@@ -1,0 +1,4 @@
+index=_audit action=edit info=granted
+| eval object_type=case(like(object, "%savedsearches%"), "Saved Search / Alert", like(object, "%data/ui/views%"), "Dashboard", true(), "Other")
+| table _time user object_type object app
+| sort - _time
